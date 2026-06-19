@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Saima Appi</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#ffd1e8;color:#333;overflow:hidden}
+.page{display:none;height:100vh;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px}
+.active{display:flex}
+button{padding:12px 24px;border:none;border-radius:25px;background:#ff4f9a;color:#fff;font-size:18px}
+.card{background:#fff;padding:15px;margin:10px;border-radius:15px;width:250px}
+#cake{font-size:90px}
+.floating{position:fixed;animation:float 8s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120px)}}
+</style>
+</head>
+<body>
+
+<div id="p1" class="page active">
+<h1 id="t1"></h1>
+<p>Welcome to a small birthday surprise for Saima Appi ❤️</p>
+<button onclick="next(2)">Next</button>
+</div>
+
+<div id="p2" class="page">
+<h1>Reason Why You're Special</h1>
+<div class="card">You are my guide</div>
+<div class="card">You are my supporter</div>
+<div class="card">You are my best sister</div>
+<button onclick="next(3)">Next</button>
+</div>
+
+<div id="p3" class="page">
+<h1>Dua & Blessings</h1>
+<p>Allah aapko hamesha khush rakhe, sehat de, kamyabi de aur har dua qubool ho. Ameen ❤️</p>
+<button onclick="next(4)">Next</button>
+</div>
+
+<div id="p4" class="page">
+<h1>Ready For The Surprise? 🎁</h1>
+<button onclick="showSurprise()">Click For Surprise</button>
+</div>
+
+<div id="p5" class="page">
+<div id="cake">🎂</div>
+<h1 id="final"></h1>
+<h2>Main keh ladli, party toh dena padega apko 😄</h2>
+<h2>Again Happy Birthday Appi ❤️</h2>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+function type(id,text,speed=80){
+let i=0;
+let el=document.getElementById(id);
+el.innerHTML="";
+let t=setInterval(()=>{
+el.innerHTML+=text.charAt(i);
+i++;
+if(i>=text.length) clearInterval(t);
+},speed);
+}
+type('t1','Welcome Saima Appi ❤️');
+
+function showSurprise(){
+next(5);
+type('final','Happy Birthday Saima Appi 🎉');
+for(let i=0;i<40;i++){
+let d=document.createElement('div');
+d.className='floating';
+d.innerHTML=Math.random()>0.5?'❤️':'🎈';
+d.style.left=Math.random()*100+'vw';
+d.style.fontSize=(20+Math.random()*25)+'px';
+d.style.animationDuration=(4+Math.random()*6)+'s';
+document.body.appendChild(d);
+}
+}
+</script>
+</body>
+</html>
